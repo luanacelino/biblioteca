@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Funcionário</title>
+    <link th:href="@{/css/estiloPaginaForm.css}" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="container">
+        <h2>Edição de Funcionário</h2>
+        <form th:action="@{/funcionarios}" th:object="${funcionario}" method="post">
+            <input type="hidden" th:field="*{idFuncionario}" />
+
+            <div class="form-group">
+                <label for="nome">Nome:</label>
+                <input type="text" th:field="*{nome}">
+            </div>
+
+            <div class="form-group">
+                <label for="salario">Salário:</label>
+                <input type="number" th:field="*{salario}">
+            </div>
+
+            <div class="form-group">
+                <label for="idCargo">Cargo:</label>
+                <select id="idCargo" th:field="*{idCargo}">
+                    <option value="0" disabled>Selecione o cargo</option>
+                    <option th:each="cargo : ${cargos}" th:value="${cargo.idCargo}"
+                            th:text="${cargo.nome}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Enviar">
+                <a href="/funcionarios">
+                    <input type="button" value="Cancelar">
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+</html>

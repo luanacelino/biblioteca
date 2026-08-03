@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livros Nunca Emprestados</title>
+    <link th:href="@{/css/estiloPaginaListagem.css}" rel="stylesheet" />
+</head>
+<body>
+    <a href="/" class="estiloBotaoLink">Voltar para Página Inicial</a>
+
+    <br /><br />
+
+    <h2>Item 3 — Livros que Nunca Foram Emprestados</h2>
+    <p>LEFT JOIN entre <b>livro</b> e <b>emprestimo</b>, filtrando (<code>WHERE</code>) os que não
+       têm nenhum empréstimo associado, ordenados (<code>ORDER BY</code>) por título.</p>
+
+    <table class="tabela-listagem">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Ano de Publicação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="livro : ${livros}">
+                <td th:text="${livro.titulo}"></td>
+                <td th:text="${livro.anoPublicacao}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

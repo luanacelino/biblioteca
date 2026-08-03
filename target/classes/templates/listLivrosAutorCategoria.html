@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livros de Ficção (após 2000) com Autor e Categoria</title>
+    <link th:href="@{/css/estiloPaginaListagem.css}" rel="stylesheet" />
+</head>
+<body>
+    <a href="/" class="estiloBotaoLink">Voltar para Página Inicial</a>
+
+    <br /><br />
+
+    <h2>Item 1 — Livros de Ficção Científica (após 2000), com Autor e Categoria</h2>
+    <p>INNER JOIN entre <b>livro</b>, <b>autor_livro</b>, <b>autor</b> e <b>categoria</b>.
+       Filtros: categoria com <code>LIKE '%Ficção%'</code> e ano de publicação maior que 2000.</p>
+
+    <table class="tabela-listagem">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Ano</th>
+                <th>Autor</th>
+                <th>Categoria</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="livro : ${livros}">
+                <td th:text="${livro.titulo}"></td>
+                <td th:text="${livro.anoPublicacao}"></td>
+                <td th:text="${livro.nomeAutor}"></td>
+                <td th:text="${livro.nomeCategoria}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantidade de Livros por Editora</title>
+    <link th:href="@{/css/estiloPaginaListagem.css}" rel="stylesheet" />
+</head>
+<body>
+    <a href="/" class="estiloBotaoLink">Voltar para Página Inicial</a>
+
+    <br /><br />
+
+    <h2>Item 2 — Quantidade de Livros por Editora</h2>
+    <p>JOIN entre <b>livro</b> e <b>editora</b>, com <code>GROUP BY</code>, <code>COUNT</code>
+       e <code>ORDER BY</code> (do maior para o menor).</p>
+
+    <table class="tabela-listagem">
+        <thead>
+            <tr>
+                <th>Editora</th>
+                <th>Total de Livros</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="editora : ${editoras}">
+                <td th:text="${editora.nomeEditora}"></td>
+                <td th:text="${editora.totalLivros}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

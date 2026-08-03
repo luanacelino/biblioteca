@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários com Mais de Um Empréstimo</title>
+    <link th:href="@{/css/estiloPaginaListagem.css}" rel="stylesheet" />
+</head>
+<body>
+    <a href="/" class="estiloBotaoLink">Voltar para Página Inicial</a>
+
+    <br /><br />
+
+    <h2>Item 4 — Usuários com Mais de Um Empréstimo</h2>
+    <p>JOIN entre <b>emprestimo</b> e <b>usuario</b>, com <code>GROUP BY</code> e
+       <code>HAVING COUNT(...) &gt; 1</code> — filtra o resultado já agrupado, diferente do
+       <code>WHERE</code> (que filtra antes de agrupar).</p>
+
+    <table class="tabela-listagem">
+        <thead>
+            <tr>
+                <th>Usuário</th>
+                <th>Total de Empréstimos</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="usuario : ${usuarios}">
+                <td th:text="${usuario.nomeUsuario}"></td>
+                <td th:text="${usuario.totalEmprestimos}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

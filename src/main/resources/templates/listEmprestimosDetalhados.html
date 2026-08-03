@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empréstimos Atrasados em João Pessoa</title>
+    <link th:href="@{/css/estiloPaginaListagem.css}" rel="stylesheet" />
+</head>
+<body>
+    <a href="/" class="estiloBotaoLink">Voltar para Página Inicial</a>
+
+    <br /><br />
+
+    <h2>Item 1 — Empréstimos Atrasados de Usuários de João Pessoa</h2>
+    <p>INNER JOIN entre <b>emprestimo</b>, <b>usuario</b>, <b>funcionario</b> e <b>livro</b>.
+       Filtros: status com <code>LIKE '%Atrasado%'</code> e cidade do usuário igual a "João Pessoa".</p>
+
+    <table class="tabela-listagem">
+        <thead>
+            <tr>
+                <th>Data do Empréstimo</th>
+                <th>Status</th>
+                <th>Usuário</th>
+                <th>Funcionário</th>
+                <th>Livro</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="emprestimo : ${emprestimos}">
+                <td th:text="${emprestimo.dataEmprestimo}"></td>
+                <td th:text="${emprestimo.status}"></td>
+                <td th:text="${emprestimo.nomeUsuario}"></td>
+                <td th:text="${emprestimo.nomeFuncionario}"></td>
+                <td th:text="${emprestimo.tituloLivro}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

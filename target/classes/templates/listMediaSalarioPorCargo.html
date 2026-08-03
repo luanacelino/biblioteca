@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Média Salarial por Cargo</title>
+    <link th:href="@{/css/estiloPaginaListagem.css}" rel="stylesheet" />
+</head>
+<body>
+    <a href="/" class="estiloBotaoLink">Voltar para Página Inicial</a>
+
+    <br /><br />
+
+    <h2>Item 2 — Média Salarial por Cargo</h2>
+    <p>JOIN entre <b>funcionario</b> e <b>cargo</b>, com <code>GROUP BY</code>, <code>AVG</code>
+       e <code>ORDER BY</code> (do maior salário médio para o menor).</p>
+
+    <table class="tabela-listagem">
+        <thead>
+            <tr>
+                <th>Cargo</th>
+                <th>Média Salarial</th>
+                <th>Quantidade de Funcionários</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="cargo : ${cargos}">
+                <td th:text="${cargo.nomeCargo}"></td>
+                <td th:text="${cargo.mediaSalario}"></td>
+                <td th:text="${cargo.quantidadeFuncionarios}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
